@@ -152,6 +152,28 @@ header{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--skyink)
 .ask p{font-size:18px;max-width:36em}
 @media(max-width:900px){.svc,.work{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:72px minmax(0,1fr)}.wk svg{width:72px;height:92px}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.gi{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.gi button{all:unset;cursor:zoom-in;display:block}
+.gi button:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.gi img,.gi video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#10223a}
+.gi figcaption{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.gi b{font-family:Outfit,sans-serif;font-size:17px}
+.gi span{font-size:14px;color:var(--soft)}
+.gi em{font-style:normal;font-size:12px;font-weight:600;color:var(--soft)}
+.gi.slot{border-style:dashed}
+.gi.slot .ph{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 10px,transparent 10px,transparent 20px);color:var(--soft);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.filters button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}
+dialog.lb::backdrop{background:rgba(5,10,20,.85)}
+dialog.lb img{display:block;max-width:100%;max-height:80vh;border-radius:10px}
+dialog.lb p{color:#fff;margin-top:10px}
+dialog.lb button{position:absolute;top:8px;right:8px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:#fff;color:#10223a;font:600 15px Inter,sans-serif;cursor:pointer}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gal{grid-template-columns:minmax(0,1fr)}}
 /* how we work */
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
 .way{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-content:start}
@@ -256,6 +278,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10223a"/><path d="M11 25V7h6.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="#ffd23f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Psios</a>
     <a href="#make">What we make</a>
     <a href="#work">Our work</a>
+    <a href="#gallery">Gallery</a>
     <a href="#how">How it works</a>
     <a href="#ai">AI for business</a>
     <a href="#about">About</a>
@@ -372,7 +395,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
         <svg viewBox="-30 -10 280 270" aria-hidden="true"><use href="#ch-guard"/></svg>
         <span class="st">Game · in development</span>
         <h3>Angel Rift</h3>
-        <p>A co-op Roblox adventure where winged guardians team up to defend the Beacon and seal the Rift.</p>
+        <p>A bright Roblox town to explore with friends: choose who you want to be, adopt a pet and get ready for adventures through the Rift.</p>
         <a href="#games">See Angel Rift</a>
       </article>
       <article class="wk z">
@@ -398,6 +421,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
     </div>
   </div>
 </section>
+
+<section class="band" id="gallery">
+  <div class="wrap">
+    <h2>Gallery</h2>
+    <p class="lead">Pictures and clips from our games and shows. New work is added as it's made.</p>
+    <div class="filters" id="galFilters" role="group" aria-label="Show"></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+<dialog class="lb" id="lb"><button type="button" id="lbClose">Close</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
 
 <section class="band" id="how">
   <div class="wrap">
@@ -460,7 +493,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
     <div>
       <h2>Angel Rift</h2>
       <p class="by">A Roblox game by Team Psios</p>
-      <p style="margin-top:14px;max-width:32em">A Rift has torn open above town. Pick your class, grab one melee and one ranged tool, and team up with friends to defend the Beacon and seal the Rift.</p>
+      <p style="margin-top:14px;max-width:32em">Explore a bright town with friends: the beach, the park, the shops and the houses. Choose who you want to be, adopt a pet, and get ready for adventures through the Rift.</p>
       <form class="guide" id="riftForm" novalidate>
         <label for="riftEmail">Grown-ups: get news when the Kickstarter opens</label>
         <div class="row">
@@ -597,6 +630,48 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
   days.innerHTML = Array.from({ length: 30 }, (_, i) =>
     '<i class="' + (i === 29 ? 'end' : (i < 9 ? 'on' : '')) + '">' + (i + 1) + '</i>'
   ).join('');
+
+  // ===== GALLERY: add new work here. One line per picture or clip. =====
+  // type: 'image' or 'video'. src: file in assets/. Leave src '' for a slot you still need (shown only in the preview).
+  const GALLERY = [
+    { type: 'image', src: 'assets/angel-rift-town.jpg',  group: 'Angel Rift', title: 'Angel Rift: Main Street', line: 'The pizza place, the pet shop and pet adoption.', status: 'In development' },
+    { type: 'image', src: 'assets/angel-rift-houses.jpg', group: 'Angel Rift', title: 'Angel Rift: Houses by the shore', line: 'Houses along the shore, near the dock.', status: 'In development' },
+    { type: 'image', src: 'assets/angel-rift-park.jpg',  group: 'Angel Rift', title: 'Angel Rift: The park', line: 'Explore the park with your pet.', status: 'In development' },
+    { type: 'image', src: 'assets/angel-rift-beach.jpg', group: 'Angel Rift', title: 'Angel Rift: The beach', line: 'The dock, the lighthouse and the boats.', status: 'In development' },
+    { type: 'image', src: 'assets/zapnauts-game-hero.jpg',   group: 'Zapnauts game', title: 'Zapnauts, the Roblox game', line: 'Our earlier game: crash on an alien world and fix your ship.', status: 'Earlier game, on hold' },
+    { type: 'image', src: 'assets/zapnauts-game-robots.jpg', group: 'Zapnauts game', title: 'Zapnauts game: robot friends', line: 'Rescue four robots who help you win.', status: 'Earlier game, on hold' },
+    { type: 'image', src: 'assets/zapnauts-game-world.jpg',  group: 'Zapnauts game', title: 'Zapnauts game: the alien world', line: 'Purple cliffs, winding trails and six zones.', status: 'Earlier game, on hold' },
+    { type: 'image', src: '', group: 'Wizard city', title: 'Agile wizard city', line: 'Pictures from the agile and Scrum city with wizards.', status: 'Pictures needed' },
+    { type: 'video', src: '', group: 'Clips', title: 'Video clips', line: 'Clips from our shows and games.', status: 'Clips needed' }
+  ];
+  const PREVIEW = !!document.querySelector('.preview');
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const items = GALLERY.filter((g) => g.src || PREVIEW);
+  const groups = ['All', ...new Set(items.map((g) => g.group))];
+  const gal = document.getElementById('gal');
+  const filters = document.getElementById('galFilters');
+  let current = 'All';
+  const drawGallery = () => {
+    gal.innerHTML = items.filter((g) => current === 'All' || g.group === current).map((g, i) => {
+      const cap = '<figcaption><em>' + esc(g.status) + '</em><b>' + esc(g.title) + '</b><span>' + esc(g.line) + '</span></figcaption>';
+      if (!g.src) return '<figure class="gi slot"><div class="ph">Preview only: ' + esc(g.status.toLowerCase()) + '</div>' + cap + '</figure>';
+      if (g.type === 'video') return '<figure class="gi"><video src="' + esc(g.src) + '" controls muted playsinline preload="metadata"></video>' + cap + '</figure>';
+      return '<figure class="gi"><button type="button" data-src="' + esc(g.src) + '" data-cap="' + esc(g.title) + '" aria-label="Enlarge ' + esc(g.title) + '"><img src="' + esc(g.src) + '" alt="' + esc(g.title) + '" loading="lazy"></button>' + cap + '</figure>';
+    }).join('');
+    filters.innerHTML = groups.map((g) => '<button type="button" aria-pressed="' + (g === current) + '" data-g="' + esc(g) + '">' + esc(g) + '</button>').join('');
+  };
+  filters.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; current = b.dataset.g; drawGallery(); });
+  const lb = document.getElementById('lb');
+  gal.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-src]'); if (!b) return;
+    document.getElementById('lbImg').src = b.dataset.src;
+    document.getElementById('lbImg').alt = b.dataset.cap;
+    document.getElementById('lbCap').textContent = b.dataset.cap;
+    if (lb.showModal) lb.showModal();
+  });
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  drawGallery();
 
   // Signup forms are not connected to an email tool yet.
   const hook = (formId, inputId, noteId) => {
