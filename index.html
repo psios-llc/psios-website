@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Psios: AI tools, training, games and stories</title>
-<meta name="description" content="Psios is a small California software company that makes AI easy to understand and easy to use, with tools, plain-English training, games and stories.">
+<title>Psios: custom games, videos and lessons</title>
+<meta name="description" content="Psios is a small California studio that makes custom games, videos and lessons, and builds AI tools for businesses.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310223a'/%3E%3Ctext x='16' y='22' font-size='17' font-family='system-ui' font-weight='800' text-anchor='middle' fill='%23ffd23f'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Alfa+Slab+One&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-/* VOICE  occasion: a small studio's whole website, friendly and professional, with a cast of characters
-   IDEA   a studio shelf where each thing Psios makes has its own little character standing beside it
+/* VOICE  occasion: a small creative studio's whole website, friendly and professional, with a cast of characters
+   IDEA   a studio shelf: games, videos and lessons up front, each with its own character; AI tools on the side
    PICTURE hero desk scene: helper bot + phone, wizard owl + lesson book, mystery detective on a TV, winged guardian at a Rift
    COLOUR sky #4fb3e8 field, white, ink #10223a, orange #ff7a1a; show band navy/cream/brass/teal; game band sun yellow
    TYPE   Outfit + Inter for Psios; Alfa Slab One + Special Elite for the show
@@ -129,6 +129,29 @@ header{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--skyink)
 .days i.on{background:#4fb3e8;color:#0b1a2e}
 .days i.end{background:#ffd23f;color:#10223a}
 .weeks{display:flex;justify-content:space-between;font-size:13px;color:#9fb3cc;margin-top:8px}
+/* studio work + process */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.svc .card{grid-template-columns:80px minmax(0,1fr)}
+.svc .card svg{width:80px;height:104px}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.wk{border-radius:20px;padding:22px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 18px;align-content:start;color:#eef4fb}
+.wk svg{grid-row:span 4;width:96px;height:120px}
+.wk h3{color:#fff}
+.wk p{color:inherit;opacity:.88}
+.wk a{color:inherit;font-weight:600;text-underline-offset:4px}
+.wk .st{justify-self:start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.16)}
+.wk.g{background:#2f7de1}.wk.v{background:#14213D}.wk.z{background:#0d5c63}.wk.c{background:#10223a}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:n;padding:0;list-style:none}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative}
+.steps li::before{counter-increment:n;content:counter(n);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#1a0d02;font:700 16px Outfit,sans-serif}
+.steps b{font-family:Outfit,sans-serif;font-size:18px}
+.steps p{color:var(--soft);font-size:15px}
+.ask{background:var(--orange);color:#1a0d02}
+.ask .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.ask .btn{background:#10223a;border-color:#10223a;color:#fff}
+.ask p{font-size:18px;max-width:36em}
+@media(max-width:900px){.svc,.work{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:72px minmax(0,1fr)}.wk svg{width:72px;height:92px}}
 /* how we work */
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
 .way{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-content:start}
@@ -231,10 +254,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 <header>
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10223a"/><path d="M11 25V7h6.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="#ffd23f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Psios</a>
-    <a href="#products">What we make</a>
-    <a href="#demos">See it work</a>
-    <a href="#show">The show</a>
-    <a href="#games">Games</a>
+    <a href="#make">What we make</a>
+    <a href="#work">Our work</a>
+    <a href="#how">How it works</a>
+    <a href="#ai">AI for business</a>
     <a href="#about">About</a>
     <a href="mailto:hello@psios.com">Contact</a>
   </nav>
@@ -244,12 +267,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>We make AI simple for small businesses.</h1>
-        <p style="margin-top:16px">Psios is a small California software company. We build easy AI tools, teach AI and game making in plain English, make games, and tell the true stories behind tech.</p>
+        <h1>We make custom games, videos and lessons.</h1>
+        <p style="margin-top:16px">Psios is a small California studio. We build games, animated videos and learning experiences to order, and we make AI tools for businesses too.</p>
       </div>
       <div class="acts">
-        <a class="btn main" href="#products">See what we make</a>
-        <a class="btn" href="#demos">See it work</a>
+        <a class="btn main" href="mailto:hello@psios.com?subject=Custom%20project">Start a project</a>
+        <a class="btn" href="#work">See our work</a>
       </div>
     </div>
     <div class="scene" aria-hidden="true">
@@ -305,85 +328,96 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
       </svg>
     </div>
     <div class="cast" aria-label="Who's who in the picture">
-      <span><i style="background:#4fb3e8"></i>Helper bot: Agile Vitals</span>
-      <span><i style="background:#ff7a1a"></i>Wizard owl: AI Guide to Business</span>
-      <span><i style="background:#2A9D8F"></i>Mystery detective: our cartoon show</span>
-      <span><i style="background:#ffd23f"></i>Winged guardian: Angel Rift</span>
+      <span><i style="background:#ffd23f"></i>Winged guardian: games</span>
+      <span><i style="background:#2A9D8F"></i>Mystery detective: videos</span>
+      <span><i style="background:#ff7a1a"></i>Wizard owl: lessons</span>
+      <span><i style="background:#4fb3e8"></i>Helper bot: AI tools</span>
     </div>
   </div>
 </section>
 
-<section class="band" id="products">
+<section class="band" id="make">
   <div class="wrap">
     <h2>What we make</h2>
-    <p class="lead">Tools and lessons for your business, plus the games and stories we make for fun.</p>
-    <h3 class="sub">Tools and training</h3>
-    <div class="grid3">
-      <article class="card">
-        <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-bot"/></svg>
-        <span class="kind">Software</span>
-        <h3>Agile Vitals</h3>
-        <p>A free 10-question health check that scores your team's five vital signs and shows what to fix first.</p>
-        <span class="go"><a href="https://agilevitals.com">Visit Agile Vitals</a></span>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-owl"/></svg>
-        <span class="kind">Training</span>
-        <h3>AI Guide to Business</h3>
-        <p>Learn to use AI in your business, in plain English, with short lessons, live office hours and one-on-one help.</p>
-        <span class="go"><a href="https://aiguidetobusiness.com">Visit AI Guide to Business</a></span>
-      </article>
+    <p class="lead">Tell us who it's for and what it should teach or do. We design the characters, write the story and build it.</p>
+    <div class="svc">
       <article class="card">
         <svg viewBox="-30 -10 280 270" aria-hidden="true"><use href="#ch-guard"/></svg>
-        <span class="kind">Training, coming soon</span>
-        <h3>Roblox game dev with Claude Code</h3>
-        <p>A self-paced 30-day course that walks you through building your own Roblox game with Claude Code.</p>
-        <span class="go"><a href="#course">See the course</a></span>
-      </article>
-    </div>
-    <h3 class="sub">Games and stories</h3>
-    <div class="grid2">
-      <article class="card">
-        <svg viewBox="-30 -10 280 270" aria-hidden="true"><use href="#ch-guard"/></svg>
-        <span class="kind">Game on Roblox</span>
-        <h3>Angel Rift</h3>
-        <p>A co-op Roblox adventure where winged guardians team up to defend the Beacon and seal the Rift.</p>
-        <span class="go"><a href="#games">Meet Angel Rift</a></span>
+        <span class="kind">Custom games</span>
+        <h3>Games built to order</h3>
+        <p>Roblox worlds and small web games, made for your audience, brand or classroom.</p>
       </article>
       <article class="card">
         <svg viewBox="0 0 120 200" aria-hidden="true"><use href="#ch-sleuth"/></svg>
-        <span class="kind">Cartoon show</span>
-        <h3>Pecking Order Tech</h3>
-        <p>Short noir cartoon mysteries about where tech and AI really came from.</p>
-        <span class="go"><a href="#show">Open the case files</a></span>
+        <span class="kind">Custom videos</span>
+        <h3>Animated shorts and series</h3>
+        <p>Characters, scripts and voices for explainers, short series and social clips.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-owl"/></svg>
+        <span class="kind">Educational work</span>
+        <h3>Lessons that stick</h3>
+        <p>Courses, learning games and story-led lessons that teach one idea at a time.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band demos" id="demos">
+<section class="band demos" id="work">
   <div class="wrap">
-    <h2>See it work</h2>
-    <p class="lead">A quick look at what you get from our tools and lessons.</p>
-    <div class="demo2">
-      <article class="demo">
-        <header><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-bot"/></svg><div><h3>An Agile Vitals result</h3><p>Ten questions turn into five scores and one place to start.</p></div></header>
-        <div class="score"><b id="vScore">0</b><small>/ 100</small><span class="chip">Needs attention</span></div>
-        <div class="bars" id="vBars"></div>
-        <p class="small">Sample result, not a real team. Take the free check on agilevitals.com.</p>
+    <h2>Our work</h2>
+    <p class="lead">Our own games, shows and courses, each shown at the stage it's at today.</p>
+    <div class="work">
+      <article class="wk g">
+        <svg viewBox="-30 -10 280 270" aria-hidden="true"><use href="#ch-guard"/></svg>
+        <span class="st">Game · in development</span>
+        <h3>Angel Rift</h3>
+        <p>A co-op Roblox adventure where winged guardians team up to defend the Beacon and seal the Rift.</p>
+        <a href="#games">See Angel Rift</a>
       </article>
-      <article class="demo">
-        <header><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-owl"/></svg><div><h3>How AI Guide to Business teaches</h3><p>Three ways to learn, from on your own to side by side.</p></div></header>
-        <div class="path">
-          <div class="stop"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="26" rx="5" fill="#4fb3e8"/><path d="M19 15 L28 21 L19 27 Z" fill="#fff"/><rect x="14" y="36" width="16" height="4" rx="2" fill="#10223a"/></svg><b>Short lessons</b><p>Plain-English videos you can finish on a break.</p></div>
-          <div class="stop"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="14" cy="16" r="7" fill="#ff7a1a"/><circle cx="30" cy="16" r="7" fill="#ffd23f"/><path d="M2 38 C4 28 24 28 26 38 Z" fill="#ff7a1a"/><path d="M18 38 C20 28 40 28 42 38 Z" fill="#ffd23f"/></svg><b>Live office hours</b><p>Bring your questions and get answers live.</p></div>
-          <div class="stop"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="14" r="8" fill="#2A9D8F"/><path d="M8 40 C10 26 34 26 36 40 Z" fill="#2A9D8F"/><path d="M30 4 l2 4 4 .6 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.6 z" fill="#ffd23f"/></svg><b>One-on-one help</b><p>Work through your own business, side by side.</p></div>
-        </div>
-        <p class="small">No tech background needed.</p>
+      <article class="wk z">
+        <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-bot"/></svg>
+        <span class="st">Micro drama · in production</span>
+        <h3>Zapnauts</h3>
+        <p>A cyberspace spy series for kids, full of gadgets and missions, with no violence.</p>
+      </article>
+      <article class="wk v">
+        <svg viewBox="0 0 120 200" aria-hidden="true"><use href="#ch-sleuth"/></svg>
+        <span class="st">Cartoon · in production</span>
+        <h3>Pecking Order Tech</h3>
+        <p>Short noir cartoon mysteries about where tech and AI really came from.</p>
+        <a href="#show">Open the case files</a>
+      </article>
+      <article class="wk c">
+        <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-owl"/></svg>
+        <span class="st">Course · coming soon</span>
+        <h3>Roblox game dev with Claude Code</h3>
+        <p>A self-paced 30-day course on building your own Roblox game, one step a day.</p>
+        <a href="#course">See the course</a>
       </article>
     </div>
   </div>
 </section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How a custom project works</h2>
+    <ol class="steps">
+      <li><b>Tell us the idea</b><p>Who it's for, what it should teach or do, and where it will live.</p></li>
+      <li><b>Meet the characters</b><p>We sketch the cast, the look and the plan for you to approve.</p></li>
+      <li><b>We build, you review</b><p>You see each piece as it's made and tell us what to change.</p></li>
+      <li><b>Launch</b><p>We hand it over ready to play, watch or teach with.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band ask" id="start">
+  <div class="wrap">
+    <p>Have a game, video or lesson in mind? Tell us about it.</p>
+    <div><a class="btn" href="mailto:hello@psios.com?subject=Custom%20project">Start a project</a></div>
+  </div>
+</section>
+
 
 <section class="band show" id="show">
   <div class="wrap">
@@ -464,6 +498,46 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
   </div>
 </section>
 
+<section class="band demos" id="ai">
+  <div class="wrap">
+    <h2>AI for business</h2>
+    <p class="lead">We also build simple AI tools and plain-English training for businesses.</p>
+    <div class="grid2" style="margin-top:20px">
+      <article class="card">
+        <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-bot"/></svg>
+        <span class="kind">Software</span>
+        <h3>Agile Vitals</h3>
+        <p>A free 10-question health check that scores your team's five vital signs and shows what to fix first.</p>
+        <span class="go"><a href="https://agilevitals.com">Visit Agile Vitals</a></span>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-owl"/></svg>
+        <span class="kind">Training</span>
+        <h3>AI Guide to Business</h3>
+        <p>Learn to use AI in your business, in plain English, with short lessons, live office hours and one-on-one help.</p>
+        <span class="go"><a href="https://aiguidetobusiness.com">Visit AI Guide to Business</a></span>
+      </article>
+    </div>
+    <div class="demo2">
+      <article class="demo">
+        <header><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-bot"/></svg><div><h3>An Agile Vitals result</h3><p>Ten questions turn into five scores and one place to start.</p></div></header>
+        <div class="score"><b id="vScore">0</b><small>/ 100</small><span class="chip">Needs attention</span></div>
+        <div class="bars" id="vBars"></div>
+        <p class="small">Sample result, not a real team. Take the free check on agilevitals.com.</p>
+      </article>
+      <article class="demo">
+        <header><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#ch-owl"/></svg><div><h3>How AI Guide to Business teaches</h3><p>Three ways to learn, from on your own to side by side.</p></div></header>
+        <div class="path">
+          <div class="stop"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="26" rx="5" fill="#4fb3e8"/><path d="M19 15 L28 21 L19 27 Z" fill="#fff"/><rect x="14" y="36" width="16" height="4" rx="2" fill="#10223a"/></svg><b>Short lessons</b><p>Plain-English videos you can finish on a break.</p></div>
+          <div class="stop"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="14" cy="16" r="7" fill="#ff7a1a"/><circle cx="30" cy="16" r="7" fill="#ffd23f"/><path d="M2 38 C4 28 24 28 26 38 Z" fill="#ff7a1a"/><path d="M18 38 C20 28 40 28 42 38 Z" fill="#ffd23f"/></svg><b>Live office hours</b><p>Bring your questions and get answers live.</p></div>
+          <div class="stop"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="14" r="8" fill="#2A9D8F"/><path d="M8 40 C10 26 34 26 36 40 Z" fill="#2A9D8F"/><path d="M30 4 l2 4 4 .6 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.6 z" fill="#ffd23f"/></svg><b>One-on-one help</b><p>Work through your own business, side by side.</p></div>
+        </div>
+        <p class="small">No tech background needed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="principles">
   <div class="wrap">
     <h2>How we work</h2>
@@ -479,7 +553,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
   <div class="wrap">
     <div>
       <h2>About Psios</h2>
-      <p class="lead">Psios LLC is a California software company founded in 2025. It makes Agile Vitals, AI Guide to Business, the Pecking Order Tech cartoon and the Roblox game Angel Rift.</p>
+      <p class="lead">Psios LLC is a California studio founded in 2025. It makes custom games, videos and lessons, its own games and shows like Angel Rift, Zapnauts and Pecking Order Tech, and AI tools like Agile Vitals and AI Guide to Business.</p>
     </div>
     <div>
       <a class="btn main" href="mailto:hello@psios.com">Email us</a>
