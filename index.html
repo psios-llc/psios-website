@@ -634,6 +634,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
   // ===== GALLERY: add new work here. One line per picture or clip. =====
   // type: 'image' or 'video'. src: file in assets/. Leave src '' for a slot you still need (shown only in the preview).
   const GALLERY = [
+    { type: 'image', src: '', group: 'Psios Keep', title: 'The Academy at Psios Keep', line: 'A town of wizards, where each wizard is one of our AI helpers working through Scrum tasks.', status: 'Live, picture needed' },
     { type: 'image', src: 'assets/angel-rift-town.jpg',  group: 'Angel Rift', title: 'Angel Rift: Main Street', line: 'The pizza place, the pet shop and pet adoption.', status: 'In development' },
     { type: 'image', src: 'assets/angel-rift-houses.jpg', group: 'Angel Rift', title: 'Angel Rift: Houses by the shore', line: 'Houses along the shore, near the dock.', status: 'In development' },
     { type: 'image', src: 'assets/angel-rift-park.jpg',  group: 'Angel Rift', title: 'Angel Rift: The park', line: 'Explore the park with your pet.', status: 'In development' },
@@ -641,7 +642,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
     { type: 'image', src: 'assets/zapnauts-game-hero.jpg',   group: 'Zapnauts game', title: 'Zapnauts, the Roblox game', line: 'Our earlier game: crash on an alien world and fix your ship.', status: 'Earlier game, on hold' },
     { type: 'image', src: 'assets/zapnauts-game-robots.jpg', group: 'Zapnauts game', title: 'Zapnauts game: robot friends', line: 'Rescue four robots who help you win.', status: 'Earlier game, on hold' },
     { type: 'image', src: 'assets/zapnauts-game-world.jpg',  group: 'Zapnauts game', title: 'Zapnauts game: the alien world', line: 'Purple cliffs, winding trails and six zones.', status: 'Earlier game, on hold' },
-    { type: 'image', src: '', group: 'Wizard city', title: 'Agile wizard city', line: 'Pictures from the agile and Scrum city with wizards.', status: 'Pictures needed' },
     { type: 'video', src: '', group: 'Clips', title: 'Video clips', line: 'Clips from our shows and games.', status: 'Clips needed' }
   ];
   const PREVIEW = !!document.querySelector('.preview');
